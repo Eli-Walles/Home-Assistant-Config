@@ -21,3 +21,6 @@
 
 | [Weather](https://github.com/JamesMcCarthy79/Home-Assistant-Config/tree/master/config/packages/weather) | [Xiaomi](https://github.com/JamesMcCarthy79/Home-Assistant-Config/tree/master/config/packages/xiaomi_status) |
 | --- | --- |
+
+| [Star Projector](https://github.com/JamesMcCarthy79/Home-Assistant-Config/tree/master/config/packages/star_projector) |
+| --- |
