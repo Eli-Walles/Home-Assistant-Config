@@ -1,0 +1,291 @@
+#################################################################
+#                                                               #
+#                   Packages/Star Projector                     #
+#                                                               #
+#################################################################
+
+#################################################################
+#                                                               #
+#                          Customize                            #
+#                                                               #
+#################################################################
+
+homeassistant:
+  customize:
+    group.star_projector_controls:
+      friendly_name: "Star Projector"
+      icon: mdi:projector
+    group.star_projector_learning:
+      friendly_name: "Star Projector Learning"
+      icon: mdi:remote
+
+    script.star_projector_power:
+      friendly_name: "Projector Power"
+      icon: mdi:power
+    script.star_projector_nebula_toggle:
+      friendly_name: "Nebula On/Off"
+      icon: mdi:weather-night
+    script.star_projector_stars_toggle:
+      friendly_name: "Stars On/Off"
+      icon: mdi:star-four-points
+    script.star_projector_rotation_toggle:
+      friendly_name: "Rotation On/Off"
+      icon: mdi:rotate-orbit
+    script.star_projector_brightness_up:
+      friendly_name: "Brightness Up"
+      icon: mdi:brightness-7
+    script.star_projector_brightness_down:
+      friendly_name: "Brightness Down"
+      icon: mdi:brightness-5
+    script.star_projector_speed_up:
+      friendly_name: "Speed Up"
+      icon: mdi:speedometer
+    script.star_projector_speed_down:
+      friendly_name: "Speed Down"
+      icon: mdi:speedometer-slow
+    script.star_projector_timer_1h:
+      friendly_name: "Timer 1H"
+      icon: mdi:timer-outline
+    script.star_projector_timer_2h:
+      friendly_name: "Timer 2H"
+      icon: mdi:timer
+
+#################################################################
+#                                                               #
+#                           Groups                              #
+#                                                               #
+#################################################################
+
+group:
+  star_projector_controls:
+    name: Star Projector
+    view: no
+    control: hidden
+    entities:
+      - script.star_projector_power
+      - script.star_projector_nebula_toggle
+      - script.star_projector_stars_toggle
+      - script.star_projector_rotation_toggle
+      - script.star_projector_brightness_up
+      - script.star_projector_brightness_down
+      - script.star_projector_speed_up
+      - script.star_projector_speed_down
+      - script.star_projector_timer_1h
+      - script.star_projector_timer_2h
+
+  star_projector_learning:
+    name: Star Projector Learning
+    view: no
+    control: hidden
+    entities:
+      - script.star_projector_learn_power
+      - script.star_projector_learn_nebula_toggle
+      - script.star_projector_learn_stars_toggle
+      - script.star_projector_learn_rotation_toggle
+      - script.star_projector_learn_brightness_up
+      - script.star_projector_learn_brightness_down
+      - script.star_projector_learn_speed_up
+      - script.star_projector_learn_speed_down
+      - script.star_projector_learn_timer_1h
+      - script.star_projector_learn_timer_2h
+
+#################################################################
+#                                                               #
+#                           Scripts                             #
+#                                                               #
+#################################################################
+
+script:
+  ####################################################
+  #                                                  #
+  #                Learn Projector Keys              #
+  #                                                  #
+  ####################################################
+
+  # Run each learn script once and press the matching
+  # button on the physical remote when Home Assistant asks.
+  star_projector_learn_power:
+    alias: Star Projector - Learn Power
+    sequence:
+      - service: remote.learn_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Power"
+
+  star_projector_learn_nebula_toggle:
+    alias: Star Projector - Learn Nebula Toggle
+    sequence:
+      - service: remote.learn_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Nebula Toggle"
+
+  star_projector_learn_stars_toggle:
+    alias: Star Projector - Learn Stars Toggle
+    sequence:
+      - service: remote.learn_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Stars Toggle"
+
+  star_projector_learn_rotation_toggle:
+    alias: Star Projector - Learn Rotation Toggle
+    sequence:
+      - service: remote.learn_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Rotation Toggle"
+
+  star_projector_learn_brightness_up:
+    alias: Star Projector - Learn Brightness Up
+    sequence:
+      - service: remote.learn_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Brightness Up"
+
+  star_projector_learn_brightness_down:
+    alias: Star Projector - Learn Brightness Down
+    sequence:
+      - service: remote.learn_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Brightness Down"
+
+  star_projector_learn_speed_up:
+    alias: Star Projector - Learn Speed Up
+    sequence:
+      - service: remote.learn_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Speed Up"
+
+  star_projector_learn_speed_down:
+    alias: Star Projector - Learn Speed Down
+    sequence:
+      - service: remote.learn_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Speed Down"
+
+  star_projector_learn_timer_1h:
+    alias: Star Projector - Learn Timer 1H
+    sequence:
+      - service: remote.learn_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Timer 1H"
+
+  star_projector_learn_timer_2h:
+    alias: Star Projector - Learn Timer 2H
+    sequence:
+      - service: remote.learn_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Timer 2H"
+
+  ####################################################
+  #                                                  #
+  #               Control Projector Keys             #
+  #                                                  #
+  ####################################################
+
+  star_projector_power:
+    alias: Star Projector - Power
+    sequence:
+      - service: remote.send_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Power"
+
+  star_projector_nebula_toggle:
+    alias: Star Projector - Nebula Toggle
+    sequence:
+      - service: remote.send_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Nebula Toggle"
+
+  star_projector_stars_toggle:
+    alias: Star Projector - Stars Toggle
+    sequence:
+      - service: remote.send_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Stars Toggle"
+
+  star_projector_rotation_toggle:
+    alias: Star Projector - Rotation Toggle
+    sequence:
+      - service: remote.send_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Rotation Toggle"
+
+  star_projector_brightness_up:
+    alias: Star Projector - Brightness Up
+    sequence:
+      - service: remote.send_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Brightness Up"
+
+  star_projector_brightness_down:
+    alias: Star Projector - Brightness Down
+    sequence:
+      - service: remote.send_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Brightness Down"
+
+  star_projector_speed_up:
+    alias: Star Projector - Speed Up
+    sequence:
+      - service: remote.send_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Speed Up"
+
+  star_projector_speed_down:
+    alias: Star Projector - Speed Down
+    sequence:
+      - service: remote.send_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Speed Down"
+
+  star_projector_timer_1h:
+    alias: Star Projector - Timer 1H
+    sequence:
+      - service: remote.send_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Timer 1H"
+
+  star_projector_timer_2h:
+    alias: Star Projector - Timer 2H
+    sequence:
+      - service: remote.send_command
+        data:
+          entity_id: remote.umnyi_ik_pult
+          device: Star Projector
+          command: "Timer 2H"
